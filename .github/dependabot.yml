@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Track the Python base image. Python packages are currently installed
+  # inline in the Dockerfile, with no requirements file for Dependabot to track.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Keep routine updates quiet and avoid newly published image tags.
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7

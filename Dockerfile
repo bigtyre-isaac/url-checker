@@ -1,5 +1,10 @@
 # Use a Python base image
-FROM python:3.10-slim
+FROM python:3.15-slim
+
+LABEL org.opencontainers.image.source="https://github.com/bigtyre-isaac/url-checker"
+LABEL org.opencontainers.image.title="URL Checker"
+LABEL org.opencontainers.image.description="Monitors URL availability with a web dashboard, JSON status API, and Prometheus metrics."
+LABEL org.opencontainers.image.vendor="Big Tyre Pty Ltd"
 
 # Set working directory
 WORKDIR /app
