@@ -15,6 +15,7 @@ logger = logging.getLogger("url_checker")
 data_path = "./data/status.json"
 lock_path = "./data/status.json.lock"  # Lock file path
 check_interval = int(os.getenv("CHECK_INTERVAL", 10))
+user_agent = os.getenv("USER_AGENT", "bigtyre-url-checker/1.0")
 
 def load_urls():
     return [value for key, value in os.environ.items() if key.startswith("URL_")]
@@ -34,7 +35,7 @@ def check_urls():
     for url in urls:
       checkTime = datetime.now(timezone.utc).isoformat()
       try:
-        response = requests.get(url, timeout=5)
+        response = requests.get(url, headers={"User-Agent": user_agent}, timeout=5)
         code = response.status_code
         status[url] = {"status": code == 200, "code": code, "last_checked": checkTime}
         logger.debug(f"URL {url} responded with status {code}")

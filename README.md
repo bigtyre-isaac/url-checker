@@ -25,6 +25,7 @@ Configuration in `docker-compose.yml`:
 | --- | --- | --- |
 | `URL_*` | URLs to check | None |
 | `CHECK_INTERVAL` | Seconds to wait between check cycles | `10` |
+| `USER_AGENT` | User-Agent header sent with all URL checks | `bigtyre-url-checker/1.0` |
 | `LOG_LEVEL` | Logging verbosity | `INFO` |
 | `BASE_PATH` | Base path used by the dashboard template | `/` |
 
