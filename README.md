@@ -6,6 +6,8 @@ Periodically checks URLs and displays their status in a Flask dashboard, with JS
 
 Requires Docker with Docker Compose.
 
+The image uses Python 3.15.2 on Debian Trixie. Python dependencies are pinned in `requirements.txt`; update those versions and rebuild the image when upgrading libraries.
+
 1. Edit `docker-compose.yml` to set the URLs to monitor using `URL_1`, `URL_2`, and additional `URL_` environment variables.
 2. From the project directory, build and start the service:
 

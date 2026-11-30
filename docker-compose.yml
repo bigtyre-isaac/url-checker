@@ -3,8 +3,8 @@ services:
     build: 
       .
     ports:
-      - "5000:5000"
-      - "8000:8000"
+      - "5124:5000"
+      - "8124:8000"
     environment:
       - URL_1=https://google.com/
       - URL_2=https://www.amazon.com.au/

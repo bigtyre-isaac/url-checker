@@ -39,9 +39,9 @@ def check_urls():
         code = response.status_code
         status[url] = {"status": code == 200, "code": code, "last_checked": checkTime}
         logger.debug(f"URL {url} responded with status {code}")
-      except requests.RequestException:
+      except requests.RequestException as e:
         status[url] = {"status": False, "code": None, "last_checked": checkTime}
-        logger.debug(f"URL {url} failed to respond.")
+        logging.warning("URL %s failed: %s", url, e)
     save_status(status)
     logger.info(f"Saved status for {len(urls)} URLs.")
     time.sleep(check_interval)

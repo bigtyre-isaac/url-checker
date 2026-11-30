@@ -1,5 +1,5 @@
 # Use a Python base image
-FROM python:3.15-slim
+FROM python:3.15.2-slim-trixie
 
 LABEL org.opencontainers.image.source="https://github.com/bigtyre-isaac/url-checker"
 LABEL org.opencontainers.image.title="URL Checker"
@@ -10,7 +10,9 @@ LABEL org.opencontainers.image.vendor="Big Tyre Pty Ltd"
 WORKDIR /app
 
 # Install dependencies
-RUN pip install filelock flask prometheus_client requests gunicorn
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir --upgrade pip==26.3 \
+    && pip install --no-cache-dir -r requirements.txt
 
 # Copy application files
 COPY app /app
