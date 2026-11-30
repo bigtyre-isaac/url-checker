@@ -2,6 +2,13 @@ services:
   web:
     build: 
       .
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
     ports:
       - "5124:5000"
       - "8124:8000"

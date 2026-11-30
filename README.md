@@ -41,3 +41,11 @@ docker compose down
 ```
 
 Status is stored in `/app/data/status.json` in the Docker volume named `data` by Compose and persists when the service is stopped.
+
+The image runs as UID/GID `10001:10001`. Compose drops all Linux capabilities, prevents privilege escalation, and makes the root filesystem read-only. Only the status volume and a temporary, memory-backed `/tmp` are writable.
+
+When upgrading an existing root-owned data volume, adjust its ownership once before starting the service:
+
+```sh
+docker compose run --rm --no-deps --user 0:0 --cap-add CHOWN --entrypoint sh web -c 'chown 10001:10001 /app/data; for f in /app/data/status.json /app/data/status.json.lock; do if [ -e "$f" ]; then chown 10001:10001 "$f"; fi; done'
+```

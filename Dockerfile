@@ -9,6 +9,10 @@ LABEL org.opencontainers.image.vendor="Big Tyre Pty Ltd"
 # Set working directory
 WORKDIR /app
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/tmp
+
 # Install dependencies
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir --upgrade pip==26.3 \
@@ -16,6 +20,13 @@ RUN pip install --no-cache-dir --upgrade pip==26.3 \
 
 # Copy application files
 COPY app /app
+
+RUN groupadd --gid 10001 checker \
+    && useradd --uid 10001 --gid checker --no-create-home --shell /usr/sbin/nologin checker \
+    && mkdir -p /app/data \
+    && chown checker:checker /app/data
+
+USER 10001:10001
 
 # Expose the default port
 EXPOSE 5000
