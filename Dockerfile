@@ -1,5 +1,5 @@
 # Use a Python base image
-FROM python:3.15.2-slim-trixie
+FROM python:3.15.3-slim-trixie
 
 LABEL org.opencontainers.image.source="https://github.com/bigtyre-isaac/url-checker"
 LABEL org.opencontainers.image.title="URL Checker"
